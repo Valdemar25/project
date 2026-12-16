@@ -1,0 +1,8 @@
+title: TaskList
+description: Пользовательская документация локального списка задач
+lang: ru
+markdown: kramdown
+exclude:
+  - README.md
+  - hld.png
+  - hld.puml

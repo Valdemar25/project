@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title | escape }} — {{ site.title | escape }}</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">TaskList</a>
+      <nav aria-label="Разделы документации">
+        <a href="index.html"{% if page.title == "О TaskList" %} aria-current="page"{% endif %}>Главная</a>
+        <a href="quick-start.html"{% if page.title == "Быстрый старт" %} aria-current="page"{% endif %}>Быстрый старт</a>
+        <a href="user-guide.html"{% if page.title == "Руководство пользователя" %} aria-current="page"{% endif %}>Руководство</a>
+        <a href="faq.html"{% if page.title == "Частые вопросы" %} aria-current="page"{% endif %}>Частые вопросы</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <h1>{{ page.title | escape }}</h1>
+    {{ content }}
+  </main>
+  <footer class="wrap">
+    <p><a href="https://github.com/Valdemar25/project">Репозиторий TaskList</a></p>
+  </footer>
+</body>
+</html>
