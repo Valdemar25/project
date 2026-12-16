@@ -28,6 +28,7 @@
       <form class="task-action" action="{{ url_for('toggle_status', task_id=task['id']) }}" method="post">
         <button type="submit">{{ 'Выполнить' if task['status'] == 'active' else 'Вернуть в активные' }}</button>
       </form>
+      <a class="edit-link" href="{{ url_for('edit_task', task_id=task['id']) }}">Редактировать</a>
     </li>
     {% endfor %}
   </ul>
