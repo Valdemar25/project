@@ -38,3 +38,10 @@ Python, Flask, SQLite, HTML/CSS, Jinja2 и pytest.
 
 Репозиторий подготовлен к разработке TaskList.
 Реализация функциональности начнётся в лабораторной работе № 4.
+
+## Навигация по Wiki
+
+- [Идеи проекта](https://github.com/Valdemar25/project/wiki/Ideas)
+- [Экспертная оценка](https://github.com/Valdemar25/project/wiki/Evaluation)
+- [Концепция проекта](https://github.com/Valdemar25/project/wiki/Concept)
+- [Заинтересованные стороны](https://github.com/Valdemar25/project/wiki/Stakeholders)
