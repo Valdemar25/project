@@ -1,0 +1,19 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #f3f5f7; color: #202b36; font: 16px/1.55 system-ui, sans-serif; }
+main { max-width: 760px; margin: 54px auto; padding: 32px; background: white; border: 1px solid #dce1e5; border-radius: 12px; }
+h1 { margin: 0; font-size: 32px; }
+.intro { color: #526574; margin: 0 0 28px; }
+label { font-weight: 600; display: block; margin-bottom: 8px; }
+.form-row { display: flex; gap: 10px; }
+input { min-width: 0; flex: 1; padding: 12px; border: 1px solid #a9b5bd; border-radius: 6px; font: inherit; }
+button { padding: 12px 18px; background: #185d6e; color: white; border: 0; border-radius: 6px; font: inherit; font-weight: 600; cursor: pointer; }
+button:hover { background: #124858; }
+button:focus-visible, input:focus-visible { outline: 3px solid #73a7c5; outline-offset: 2px; }
+h2 { font-size: 20px; margin-top: 32px; }
+h2 span { color: #526574; font-size: 15px; font-weight: 500; margin-left: 8px; }
+.tasks { list-style: none; padding: 0; margin: 0; }
+.tasks li { padding: 14px 0; border-top: 1px solid #e2e7eb; overflow-wrap: anywhere; }
+.tasks strong, .tasks small { display: block; }
+.tasks small, .empty { color: #526574; }
+.error { color: #a92020; }
+@media (max-width: 540px) { main { margin: 0; border-radius: 0; padding: 22px; min-height: 100vh; } .form-row { flex-direction: column; } }
