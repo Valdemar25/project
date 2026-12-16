@@ -46,3 +46,14 @@ def add_task(title):
     connection = get_db()
     connection.execute("INSERT INTO tasks (title) VALUES (?)", (title,))
     connection.commit()
+
+
+
+def toggle_task(task_id):
+    connection = get_db()
+    result = connection.execute(
+        "UPDATE tasks SET status = CASE status WHEN 'active' THEN 'done' ELSE 'active' END WHERE id = ?",
+        (task_id,),
+    )
+    connection.commit()
+    return result.rowcount == 1

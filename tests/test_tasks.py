@@ -60,3 +60,22 @@ def test_quoted_title(app):
     assert response.status_code == 303
     with sqlite3.connect(app.config["DATABASE"]) as db:
         assert db.execute("SELECT title FROM tasks").fetchone() == ("Задача 'пример'",)
+
+
+
+def test_toggle_status_and_persistence(app):
+    client = app.test_client()
+    client.post("/tasks", data={"title": "Проверить статус"})
+    client.post("/tasks", data={"title": "Другая задача"})
+    assert client.post("/tasks/1/status").status_code == 303
+    with sqlite3.connect(app.config["DATABASE"]) as db:
+        assert db.execute("SELECT status FROM tasks ORDER BY id").fetchall() == [("done",), ("active",)]
+    reopened = create_app({"TESTING": True, "DATABASE": app.config["DATABASE"]})
+    assert "Выполнена" in reopened.test_client().get("/").get_data(as_text=True)
+    assert client.post("/tasks/1/status").status_code == 303
+    with sqlite3.connect(app.config["DATABASE"]) as db:
+        assert db.execute("SELECT status FROM tasks WHERE id=1").fetchone() == ("active",)
+
+
+def test_toggle_unknown_task(app):
+    assert app.test_client().post("/tasks/999/status").status_code == 404
