@@ -1,7 +1,7 @@
 """TaskList: локальное приложение для списка задач."""
 from pathlib import Path
 
-from flask import Flask, redirect, render_template, request, url_for
+from flask import abort, Flask, redirect, render_template, request, url_for
 
 from . import db as storage
 
@@ -29,6 +29,12 @@ def create_app(test_config=None):
                 error="Введите название от 1 до 120 символов.", title=title,
             ), 400
         storage.add_task(title)
+        return redirect(url_for("index"), code=303)
+
+    @app.post("/tasks/<int:task_id>/status")
+    def toggle_status(task_id):
+        if not storage.toggle_task(task_id):
+            abort(404)
         return redirect(url_for("index"), code=303)
 
     return app

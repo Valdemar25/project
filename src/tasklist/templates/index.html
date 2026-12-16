@@ -22,9 +22,12 @@
   {% if tasks %}
   <ul class="tasks">
     {% for task in tasks %}
-    <li>
+    <li class="{{ task['status'] }}">
       <strong>{{ task['title'] }}</strong>
       <small>{{ 'Активная' if task['status'] == 'active' else 'Выполнена' }} · {{ {'low':'Низкий','normal':'Обычный','high':'Высокий'}[task['priority']] }} приоритет{% if task['due_date'] %} · до {{ task['due_date'] }}{% else %} · Без срока{% endif %}</small>
+      <form class="task-action" action="{{ url_for('toggle_status', task_id=task['id']) }}" method="post">
+        <button type="submit">{{ 'Выполнить' if task['status'] == 'active' else 'Вернуть в активные' }}</button>
+      </form>
     </li>
     {% endfor %}
   </ul>
