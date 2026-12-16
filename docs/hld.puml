@@ -1,0 +1,29 @@
+@startuml
+skinparam defaultFontName DejaVu Sans
+skinparam componentStyle rectangle
+skinparam shadowing false
+skinparam dpi 160
+title TaskList — целевая архитектура (HLD)
+top to bottom direction
+actor "Пользователь\n(студент)" as User
+actor "Владелец компьютера\n(локальная установка)" as Owner
+rectangle "Компьютер пользователя" {
+  component "Браузер\nHTML / CSS" as Browser
+  rectangle "TaskList — Python / Flask" {
+    component "Веб-маршруты\nи Jinja2-шаблоны" as Web
+    component "Логика управления\nзадачами" as Logic
+    component "Слой доступа\nк данным (sqlite3)" as Store
+  }
+  database "SQLite\ndata/tasklist.db" as DB
+}
+User --> Browser : действия
+Owner --> Web : запуск / остановка
+Browser --> Web : HTTP, 127.0.0.1
+Web --> Logic : команда или запрос
+Logic --> Store : чтение и запись
+Store --> DB : SQL
+note bottom of DB
+  Локальный файл; внешних API,
+  облака и отдельных аккаунтов нет.
+end note
+@enduml
