@@ -79,3 +79,31 @@ def test_toggle_status_and_persistence(app):
 
 def test_toggle_unknown_task(app):
     assert app.test_client().post("/tasks/999/status").status_code == 404
+
+
+
+def test_edit_and_persistence(app):
+    client = app.test_client()
+    client.post("/tasks", data={"title": "Старое название"})
+    client.post("/tasks/1/status")
+    assert "Старое название" in client.get("/tasks/1/edit").get_data(as_text=True)
+    assert client.post("/tasks/1/edit", data={"title": "  Новое название  "}).status_code == 303
+    reopened = create_app({"TESTING": True, "DATABASE": app.config["DATABASE"]})
+    assert "Новое название" in reopened.test_client().get("/").get_data(as_text=True)
+    with sqlite3.connect(app.config["DATABASE"]) as db:
+        assert db.execute("SELECT title, status FROM tasks").fetchall() == [("Новое название", "done")]
+
+
+@pytest.mark.parametrize("title", ["", "   ", "a" * 121])
+def test_edit_invalid_title(app, title):
+    client = app.test_client()
+    client.post("/tasks", data={"title": "Исходное название"})
+    assert client.post("/tasks/1/edit", data={"title": title}).status_code == 400
+    with sqlite3.connect(app.config["DATABASE"]) as db:
+        assert db.execute("SELECT title FROM tasks").fetchone() == ("Исходное название",)
+
+
+def test_edit_unknown_task(app):
+    client = app.test_client()
+    assert client.get("/tasks/999/edit").status_code == 404
+    assert client.post("/tasks/999/edit", data={"title": "Название"}).status_code == 404

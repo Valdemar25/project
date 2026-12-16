@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Редактировать задачу — TaskList</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<main>
+  <h1>Редактировать задачу</h1>
+  <form method="post" action="{{ url_for('edit_task', task_id=task['id']) }}">
+    <label for="title">Название задачи</label>
+    <div class="form-row">
+      <input id="title" name="title" required maxlength="120" value="{{ title }}">
+      <button type="submit">Сохранить</button>
+    </div>
+  </form>
+  {% if error %}<p role="alert" class="error">{{ error }}</p>{% endif %}
+  <p><a href="{{ url_for('index') }}">Отмена</a></p>
+</main>
+</body>
+</html>

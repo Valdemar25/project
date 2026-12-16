@@ -37,4 +37,20 @@ def create_app(test_config=None):
             abort(404)
         return redirect(url_for("index"), code=303)
 
+    @app.route("/tasks/<int:task_id>/edit", methods=["GET", "POST"])
+    def edit_task(task_id):
+        task = storage.get_task(task_id)
+        if task is None:
+            abort(404)
+        title = task["title"]
+        if request.method == "POST":
+            title = request.form.get("title", "").strip()
+            if not 1 <= len(title) <= 120:
+                return render_template("edit.html", task=task, title=title,
+                                       error="Введите название от 1 до 120 символов."), 400
+            if not storage.rename_task(task_id, title):
+                abort(404)
+            return redirect(url_for("index"), code=303)
+        return render_template("edit.html", task=task, title=title, error=None)
+
     return app

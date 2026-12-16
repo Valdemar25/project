@@ -57,3 +57,17 @@ def toggle_task(task_id):
     )
     connection.commit()
     return result.rowcount == 1
+
+
+
+def get_task(task_id):
+    return get_db().execute(
+        "SELECT id, title, status, priority, due_date FROM tasks WHERE id = ?", (task_id,)
+    ).fetchone()
+
+
+def rename_task(task_id, title):
+    connection = get_db()
+    result = connection.execute("UPDATE tasks SET title = ? WHERE id = ?", (title, task_id))
+    connection.commit()
+    return result.rowcount == 1
